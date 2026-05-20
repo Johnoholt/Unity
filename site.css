@@ -1,0 +1,252 @@
+/* =================================================================
+   Static-site additions on top of the kit's styles.
+   Mobile menu, anchor offsets, small print tweaks.
+   ================================================================= */
+
+/* Anchor-link offset to clear the sticky header */
+:target { scroll-margin-top: 96px; }
+
+/* ----------------------------------------
+   Mobile menu — appears < 960px
+   ---------------------------------------- */
+.ucs-header__menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--ucs-border);
+  color: var(--ucs-navy);
+  padding: 8px 10px;
+  border-radius: var(--ucs-radius-sm);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.ucs-header__menu-btn:hover { background: var(--ucs-cream); }
+
+@media (max-width: 960px) {
+  .ucs-header__menu-btn { display: inline-flex; }
+  .ucs-header__cta      { display: none; }
+  .ucs-header__nav {
+    display: none;
+    position: absolute;
+    top: 78px; left: 0; right: 0;
+    flex-direction: column;
+    background: var(--ucs-parchment);
+    border-bottom: 1px solid var(--ucs-border);
+    padding: var(--ucs-space-3) var(--ucs-gutter) var(--ucs-space-5);
+    gap: var(--ucs-space-2);
+    box-shadow: var(--ucs-shadow-2);
+  }
+  .ucs-header__nav.is-open { display: flex; }
+  .ucs-header__nav .ucs-nav-link {
+    font-size: var(--ucs-fs-18);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ucs-border);
+  }
+  body.has-menu-open { overflow: hidden; }
+}
+
+/* ----------------------------------------
+   Subject grid (Academics page)
+   ---------------------------------------- */
+.ucs-subjects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ucs-space-4);
+}
+.ucs-subject {
+  background: var(--ucs-parchment);
+  border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md);
+  padding: var(--ucs-space-5);
+  display: flex; flex-direction: column; gap: var(--ucs-space-2);
+}
+.ucs-subject__name {
+  font-family: var(--ucs-font-serif); font-weight: 600;
+  font-size: var(--ucs-fs-20); color: var(--ucs-navy); margin: 0;
+}
+.ucs-subject__body {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16);
+  line-height: var(--ucs-lh-relaxed); color: var(--ucs-graphite); margin: 0;
+}
+
+/* ----------------------------------------
+   Day rhythm timeline (Academics page)
+   ---------------------------------------- */
+.ucs-day {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  column-gap: var(--ucs-space-5);
+  row-gap: var(--ucs-space-4);
+  align-items: baseline;
+}
+.ucs-day__time {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-14);
+  letter-spacing: var(--ucs-tracking-mark); color: var(--ucs-brass-deep);
+  text-transform: uppercase; padding-top: 4px;
+}
+.ucs-day__row { border-top: 1px solid var(--ucs-border); padding-top: var(--ucs-space-3); }
+.ucs-day__row:first-of-type { border-top: 0; padding-top: 0; }
+.ucs-day__row .name {
+  font-family: var(--ucs-font-serif); font-weight: 600; font-size: var(--ucs-fs-20);
+  color: var(--ucs-navy); margin: 0 0 4px;
+}
+.ucs-day__row .body {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16);
+  color: var(--ucs-graphite); margin: 0; line-height: var(--ucs-lh-relaxed);
+}
+
+/* ----------------------------------------
+   Giving page — three ways to give
+   ---------------------------------------- */
+.ucs-ways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ucs-space-4);
+}
+.ucs-way {
+  background: var(--ucs-parchment); border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md); padding: var(--ucs-space-6);
+  display: flex; flex-direction: column; gap: var(--ucs-space-3);
+}
+.ucs-way__num {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); color: var(--ucs-brass-deep);
+}
+.ucs-way__name {
+  font-family: var(--ucs-font-serif); font-weight: 600; font-size: var(--ucs-fs-24);
+  color: var(--ucs-navy); margin: 0;
+}
+.ucs-way__body {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16);
+  line-height: var(--ucs-lh-relaxed); color: var(--ucs-graphite); margin: 0;
+}
+.ucs-way__cta { margin-top: auto; padding-top: var(--ucs-space-2); }
+.ucs-way__cta a {
+  font-family: var(--ucs-font-sans); font-weight: 600; font-size: var(--ucs-fs-16);
+  color: var(--ucs-navy); text-decoration: none;
+}
+.ucs-way__cta a:hover { color: var(--ucs-brass-deep); }
+
+/* ----------------------------------------
+   Contact page — three info cards + form
+   ---------------------------------------- */
+.ucs-contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ucs-space-4);
+}
+.ucs-contact-card {
+  background: var(--ucs-parchment); border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md); padding: var(--ucs-space-5);
+  display: flex; flex-direction: column; gap: var(--ucs-space-2);
+}
+.ucs-contact-card__icon {
+  width: 40px; height: 40px; border-radius: 999px;
+  background: var(--ucs-brass-pale); color: var(--ucs-brass-deep);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--ucs-space-2);
+}
+.ucs-contact-card__label {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); color: var(--ucs-brass-deep);
+  text-transform: uppercase;
+}
+.ucs-contact-card__value {
+  font-family: var(--ucs-font-serif); font-weight: 600; font-size: var(--ucs-fs-20);
+  color: var(--ucs-navy); line-height: 1.3;
+}
+.ucs-contact-card__value a { color: inherit; text-decoration: none; }
+.ucs-contact-card__value a:hover { color: var(--ucs-brass-deep); }
+.ucs-contact-card__sub {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-14);
+  color: var(--ucs-stone); margin-top: 2px;
+}
+
+/* ----------------------------------------
+   Hours (Contact)
+   ---------------------------------------- */
+.ucs-hours { display: flex; flex-direction: column; gap: var(--ucs-space-2); max-width: 420px; }
+.ucs-hours__row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 10px 0; border-bottom: 1px dashed var(--ucs-border);
+  font-family: var(--ucs-font-sans);
+}
+.ucs-hours__row:last-child { border-bottom: 0; }
+.ucs-hours__day  { font-weight: 600; color: var(--ucs-ink); }
+.ucs-hours__time { color: var(--ucs-graphite); }
+
+/* ----------------------------------------
+   Map placeholder
+   ---------------------------------------- */
+.ucs-map {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  background:
+    linear-gradient(135deg, rgba(0,32,101,.04) 25%, transparent 25%) 0 0,
+    linear-gradient(225deg, rgba(0,32,101,.04) 25%, transparent 25%) 0 0,
+    linear-gradient(315deg, rgba(0,32,101,.04) 25%, transparent 25%) 0 0,
+    linear-gradient(45deg,  rgba(0,32,101,.04) 25%, transparent 25%) 0 0,
+    var(--ucs-linen);
+  background-size: 36px 36px;
+  border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ucs-navy);
+}
+.ucs-map__pin {
+  display: flex; flex-direction: column; align-items: center; gap: var(--ucs-space-2);
+  background: var(--ucs-parchment);
+  padding: var(--ucs-space-4) var(--ucs-space-5);
+  border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md);
+  box-shadow: var(--ucs-shadow-2);
+  text-align: center;
+}
+.ucs-map__pin .addr {
+  font-family: var(--ucs-font-serif); font-weight: 600; color: var(--ucs-navy);
+  font-size: var(--ucs-fs-18);
+}
+.ucs-map__pin .sub {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-14); color: var(--ucs-stone);
+}
+
+/* ----------------------------------------
+   What to expect (Contact / Visit)
+   ---------------------------------------- */
+.ucs-expect {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ucs-space-4);
+}
+.ucs-expect__item {
+  display: flex; flex-direction: column; gap: var(--ucs-space-2);
+}
+.ucs-expect__item .num {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); color: var(--ucs-brass-deep);
+}
+.ucs-expect__item .name {
+  font-family: var(--ucs-font-serif); font-weight: 600; font-size: var(--ucs-fs-20);
+  color: var(--ucs-navy); margin: 0;
+}
+.ucs-expect__item .body {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16); color: var(--ucs-graphite); margin: 0; line-height: var(--ucs-lh-relaxed);
+}
+
+/* ----------------------------------------
+   Responsive overrides for new components
+   ---------------------------------------- */
+@media (max-width: 960px) {
+  .ucs-subjects, .ucs-ways, .ucs-contact-cards, .ucs-expect {
+    grid-template-columns: 1fr;
+  }
+  .ucs-day { grid-template-columns: 80px 1fr; column-gap: var(--ucs-space-3); }
+}
+
+.ucs-contact-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .ucs-contact-bottom { grid-template-columns: 1fr; gap: var(--ucs-space-6); }
+}

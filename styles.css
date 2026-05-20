@@ -1,0 +1,829 @@
+/* =================================================================
+   Unity Christian School — production stylesheet
+   Generated from: fonts/fonts.css + colors_and_type.css + ui_kits/website/styles.css
+   ================================================================= */
+
+/* Unity Christian School — webfonts via Google Fonts.
+   We use Google Fonts as the CDN because UCS doesn't ship licensed
+   font files. The logo lockup itself remains Copperplate Gothic Bold
+   (proprietary) — never recreate the wordmark with these fonts;
+   always use the logo asset for the actual mark. */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+
+/* =================================================================
+   Unity Christian School — Design Tokens
+   Colors & Typography
+   =================================================================
+   Classical Christian academy with warm, joyful supporting elements.
+   Anchor: the navy + Copperplate Gothic logo.
+   ================================================================= */
+
+/* ---------- Font face declarations ----------
+   Webfonts are loaded from Google Fonts in fonts/fonts.css.
+   Import it once in your HTML <head>:
+   <link rel="stylesheet" href="fonts/fonts.css" />
+   ------------------------------------------ */
+
+:root {
+  /* =========================================================
+     COLOR — Primary brand
+     ========================================================= */
+  --ucs-navy:           #002065;   /* primary logo color */
+  --ucs-navy-deep:      #001844;   /* hovered / pressed navy */
+  --ucs-navy-soft:      #1f3a7a;   /* tinted navy for surfaces */
+  --ucs-navy-pale:      #e7ecf5;   /* navy wash, used as a soft surface */
+
+  /* =========================================================
+     COLOR — Supporting
+     ========================================================= */
+  --ucs-brass:          #a8843a;   /* muted gold / brass accent */
+  --ucs-brass-deep:     #806125;   /* hovered brass */
+  --ucs-brass-pale:     #f1e7cf;   /* brass wash */
+
+  --ucs-sky:            #6f9bd1;   /* light, joyful accent blue */
+  --ucs-sky-pale:       #d6e4f3;   /* sky wash */
+
+  --ucs-evergreen:      #2f5d3f;   /* NH forest, used sparingly */
+
+  /* =========================================================
+     COLOR — Neutrals (warm, parchment-leaning)
+     ========================================================= */
+  --ucs-cream:          #fbf7ec;   /* lightest paper — cards/popovers on a parchment page */
+  --ucs-parchment:      #f6f1e4;   /* canonical page background — warm cream */
+  --ucs-linen:          #efe9d8;   /* alt section surface, dividers */
+  --ucs-vellum:         #ebe1c4;   /* deeper toned paper — hero / banner surface */
+  --ucs-vellum-deep:    #ddd0a9;   /* deepest paper — used very sparingly */
+  --ucs-white:          #ffffff;
+  --ucs-ink:            #1a1d24;   /* near-black body text */
+  --ucs-graphite:       #3b3f48;   /* secondary text */
+  --ucs-stone:          #6c6f78;   /* tertiary text, captions */
+  --ucs-mist:           #c8c5bd;   /* hairlines on cream surfaces */
+
+  /* =========================================================
+     COLOR — Semantic
+     ========================================================= */
+  --ucs-fg-1:           var(--ucs-ink);
+  --ucs-fg-2:           var(--ucs-graphite);
+  --ucs-fg-3:           var(--ucs-stone);
+  --ucs-fg-inverse:     var(--ucs-parchment);
+
+  --ucs-bg-1:           var(--ucs-parchment);     /* default page */
+  --ucs-bg-2:           var(--ucs-cream);         /* cards / panels */
+  --ucs-bg-3:           var(--ucs-linen);         /* alt sections */
+  --ucs-bg-inverse:     var(--ucs-navy);          /* dark sections, footer */
+
+  --ucs-border:         rgba(26, 29, 36, 0.12);   /* hairline on cream */
+  --ucs-border-strong:  rgba(26, 29, 36, 0.22);
+  --ucs-border-inverse: rgba(255, 255, 255, 0.18);
+
+  --ucs-accent:         var(--ucs-brass);
+  --ucs-accent-hover:   var(--ucs-brass-deep);
+
+  --ucs-link:           var(--ucs-navy);
+  --ucs-link-hover:     var(--ucs-brass-deep);
+
+  --ucs-success:        #3a7d44;
+  --ucs-warning:        #b8782a;
+  --ucs-danger:         #a13b2a;
+
+  /* =========================================================
+     TYPOGRAPHY — Font stacks
+     ========================================================= */
+  /* Display / mark: matches Copperplate logo. Cinzel is the closest
+     widely-available Google Font (small caps, classical serif inscription).
+     Use SPARINGLY — short labels, pillar names, kicker headings.        */
+  --ucs-font-display:   'Cinzel', 'Copperplate Gothic Bold', 'Trajan Pro',
+                        'Times New Roman', serif;
+
+  /* Serif heading. Cormorant Garamond gives the warm, classical book feel
+     described in the brand brief.                                       */
+  --ucs-font-serif:     'Cormorant Garamond', 'EB Garamond', Garamond,
+                        'Times New Roman', serif;
+
+  /* Body sans. Source Sans 3 — clean, readable, neutral, pairs well with
+     classical serifs.                                                   */
+  --ucs-font-sans:      'Source Sans 3', 'Source Sans Pro', -apple-system,
+                        BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial,
+                        sans-serif;
+
+  /* Monospace, occasional UI (data, code, addresses).                   */
+  --ucs-font-mono:      'JetBrains Mono', 'IBM Plex Mono', ui-monospace,
+                        Menlo, Consolas, monospace;
+
+  /* =========================================================
+     TYPOGRAPHY — Type scale
+     Major Third (1.250) on a 16px base.
+     ========================================================= */
+  --ucs-fs-12: 0.75rem;       /* eyebrow / caption */
+  --ucs-fs-14: 0.875rem;
+  --ucs-fs-16: 1rem;          /* body */
+  --ucs-fs-18: 1.125rem;
+  --ucs-fs-20: 1.25rem;
+  --ucs-fs-24: 1.5rem;
+  --ucs-fs-30: 1.875rem;
+  --ucs-fs-36: 2.25rem;
+  --ucs-fs-48: 3rem;
+  --ucs-fs-60: 3.75rem;
+  --ucs-fs-72: 4.5rem;
+
+  --ucs-lh-tight:   1.1;
+  --ucs-lh-snug:    1.25;
+  --ucs-lh-normal:  1.5;
+  --ucs-lh-relaxed: 1.7;
+
+  --ucs-tracking-mark:    0.04em;  /* Display, all-caps inscription — Cinzel is already wide */
+  --ucs-tracking-eyebrow: 0.08em;  /* small caps kickers */
+  --ucs-tracking-normal:  0;
+  --ucs-tracking-tight:   -0.01em;
+
+  /* =========================================================
+     SPACING — 4px base ramp
+     ========================================================= */
+  --ucs-space-1:  4px;
+  --ucs-space-2:  8px;
+  --ucs-space-3:  12px;
+  --ucs-space-4:  16px;
+  --ucs-space-5:  24px;
+  --ucs-space-6:  32px;
+  --ucs-space-7:  48px;
+  --ucs-space-8:  64px;
+  --ucs-space-9:  96px;
+  --ucs-space-10: 128px;
+
+  /* =========================================================
+     RADIUS — small, classical. Generally crisp corners.
+     ========================================================= */
+  --ucs-radius-none: 0;
+  --ucs-radius-xs:   2px;
+  --ucs-radius-sm:   4px;     /* default buttons, inputs */
+  --ucs-radius-md:   8px;     /* cards */
+  --ucs-radius-lg:   12px;    /* large surfaces */
+  --ucs-radius-pill: 999px;   /* tags, pill buttons (use sparingly) */
+
+  /* =========================================================
+     SHADOWS — quiet, paper-like
+     ========================================================= */
+  --ucs-shadow-1: 0 1px 2px rgba(26, 29, 36, 0.06),
+                  0 1px 1px rgba(26, 29, 36, 0.04);
+  --ucs-shadow-2: 0 4px 12px rgba(26, 29, 36, 0.08),
+                  0 1px 2px rgba(26, 29, 36, 0.04);
+  --ucs-shadow-3: 0 18px 40px rgba(0, 32, 101, 0.14),
+                  0 4px 10px rgba(26, 29, 36, 0.06);
+  --ucs-shadow-inset: inset 0 0 0 1px rgba(26, 29, 36, 0.06);
+
+  /* =========================================================
+     EASING / MOTION — quiet, no bounce
+     ========================================================= */
+  --ucs-ease:         cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ucs-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ucs-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ucs-dur-fast:     120ms;
+  --ucs-dur-base:     200ms;
+  --ucs-dur-slow:     400ms;
+
+  /* =========================================================
+     LAYOUT
+     ========================================================= */
+  --ucs-container:    1200px;
+  --ucs-container-sm: 880px;
+  --ucs-gutter:       24px;
+}
+
+/* =================================================================
+   Semantic typography — apply directly to elements when you need
+   the canonical UCS treatment. Components may opt-in via classes.
+   ================================================================= */
+
+.ucs-mark,
+.ucs-eyebrow {
+  font-family: var(--ucs-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ucs-tracking-mark);
+  color: var(--ucs-navy);
+}
+
+.ucs-eyebrow {
+  font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow);
+  color: var(--ucs-brass-deep);
+}
+
+.ucs-h1 {
+  font-family: var(--ucs-font-serif);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, var(--ucs-fs-72));
+  line-height: var(--ucs-lh-tight);
+  letter-spacing: var(--ucs-tracking-tight);
+  color: var(--ucs-navy);
+  text-wrap: balance;
+}
+
+.ucs-h2 {
+  font-family: var(--ucs-font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, var(--ucs-fs-48));
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-navy);
+  text-wrap: balance;
+}
+
+.ucs-h3 {
+  font-family: var(--ucs-font-serif);
+  font-weight: 600;
+  font-size: var(--ucs-fs-30);
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-ink);
+  text-wrap: balance;
+}
+
+.ucs-h4 {
+  font-family: var(--ucs-font-display);
+  font-weight: 700;
+  font-size: var(--ucs-fs-18);
+  letter-spacing: var(--ucs-tracking-mark);
+  text-transform: uppercase;
+  color: var(--ucs-navy);
+}
+
+.ucs-lead {
+  font-family: var(--ucs-font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--ucs-fs-24);
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-graphite);
+  text-wrap: pretty;
+}
+
+.ucs-body {
+  font-family: var(--ucs-font-sans);
+  font-weight: 400;
+  font-size: var(--ucs-fs-18);
+  line-height: var(--ucs-lh-relaxed);
+  color: var(--ucs-fg-1);
+  text-wrap: pretty;
+}
+
+.ucs-body-sm {
+  font-family: var(--ucs-font-sans);
+  font-weight: 400;
+  font-size: var(--ucs-fs-16);
+  line-height: var(--ucs-lh-relaxed);
+  color: var(--ucs-fg-2);
+}
+
+.ucs-caption {
+  font-family: var(--ucs-font-sans);
+  font-weight: 500;
+  font-size: var(--ucs-fs-14);
+  color: var(--ucs-fg-3);
+  letter-spacing: 0.01em;
+}
+
+.ucs-scripture {
+  font-family: var(--ucs-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--ucs-fs-24);
+  line-height: var(--ucs-lh-relaxed);
+  color: var(--ucs-navy);
+  border-left: 2px solid var(--ucs-brass);
+  padding-left: var(--ucs-space-5);
+}
+
+.ucs-mono {
+  font-family: var(--ucs-font-mono);
+  font-size: 0.9em;
+  color: var(--ucs-graphite);
+}
+
+/* ----- baseline element defaults (optional) ----- */
+.ucs-prose {
+  font-family: var(--ucs-font-sans);
+  color: var(--ucs-fg-1);
+  font-size: var(--ucs-fs-18);
+  line-height: var(--ucs-lh-relaxed);
+}
+.ucs-prose h1 { @extend .ucs-h1; }
+.ucs-prose h2 { font: 600 var(--ucs-fs-36)/var(--ucs-lh-snug) var(--ucs-font-serif); color: var(--ucs-navy); margin-top: 2em; }
+.ucs-prose h3 { font: 600 var(--ucs-fs-24)/var(--ucs-lh-snug) var(--ucs-font-serif); color: var(--ucs-ink); margin-top: 1.6em; }
+.ucs-prose p  { margin: 0 0 1em; }
+.ucs-prose a  { color: var(--ucs-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ucs-prose a:hover { color: var(--ucs-link-hover); }
+
+
+/* =================================================================
+   UCS Marketing Website — kit-specific styles
+   Loads on top of colors_and_type.css + fonts/fonts.css.
+   ================================================================= */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ucs-parchment);
+  color: var(--ucs-fg-1);
+  font-family: var(--ucs-font-sans);
+  font-size: var(--ucs-fs-18);
+  line-height: var(--ucs-lh-relaxed);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--ucs-link); text-decoration: none; }
+
+.ucs-container     { max-width: var(--ucs-container); margin: 0 auto; padding: 0 var(--ucs-gutter); }
+.ucs-container--sm { max-width: var(--ucs-container-sm); margin: 0 auto; padding: 0 var(--ucs-gutter); }
+
+/* ---------- Typography helpers ---------- */
+.ucs-eyebrow {
+  font-family: var(--ucs-font-display);
+  font-weight: 700;
+  font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ucs-brass-deep);
+  margin-bottom: var(--ucs-space-4);
+}
+.ucs-eyebrow--reverse { color: var(--ucs-brass); }
+
+.ucs-h1 {
+  font-family: var(--ucs-font-serif);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.6vw, var(--ucs-fs-72));
+  line-height: var(--ucs-lh-tight);
+  letter-spacing: var(--ucs-tracking-tight);
+  color: var(--ucs-navy);
+  margin: 0;
+  text-wrap: balance;
+}
+.ucs-h1 em { font-style: italic; color: var(--ucs-navy); font-weight: 500; }
+.ucs-h1--reverse { color: var(--ucs-parchment); }
+.ucs-h1--reverse em { color: var(--ucs-parchment); }
+
+.ucs-h2 {
+  font-family: var(--ucs-font-serif);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, var(--ucs-fs-48));
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-navy);
+  margin: 0;
+  text-wrap: balance;
+}
+.ucs-h2--reverse { color: var(--ucs-parchment); }
+
+.ucs-h3 {
+  font-family: var(--ucs-font-serif);
+  font-weight: 600;
+  font-size: var(--ucs-fs-30);
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-ink);
+  margin: 0 0 var(--ucs-space-3);
+}
+
+.ucs-lede {
+  font-family: var(--ucs-font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--ucs-fs-24);
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-graphite);
+  margin: var(--ucs-space-5) 0 0;
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+.ucs-lede--reverse { color: rgba(246, 241, 228, 0.88); }
+
+.ucs-body {
+  font-family: var(--ucs-font-sans);
+  font-size: var(--ucs-fs-18);
+  line-height: var(--ucs-lh-relaxed);
+  color: var(--ucs-fg-1);
+}
+
+.ucs-mark {
+  font-family: var(--ucs-font-display);
+  font-weight: 700;
+  letter-spacing: var(--ucs-tracking-mark);
+  text-transform: uppercase;
+  color: var(--ucs-navy);
+}
+.ucs-mark--reverse { color: var(--ucs-parchment); }
+
+/* ---------- Buttons ---------- */
+.ucs-btn {
+  font-family: var(--ucs-font-sans);
+  font-weight: 600;
+  font-size: var(--ucs-fs-16);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 14px 22px;
+  border-radius: var(--ucs-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background var(--ucs-dur-base) var(--ucs-ease),
+              color      var(--ucs-dur-base) var(--ucs-ease),
+              transform  var(--ucs-dur-fast) var(--ucs-ease);
+  text-decoration: none;
+}
+.ucs-btn:active { transform: translateY(1px); }
+.ucs-btn--sm { padding: 10px 16px; font-size: var(--ucs-fs-14); }
+
+.ucs-btn--primary   { background: var(--ucs-navy); color: var(--ucs-parchment); }
+.ucs-btn--primary:hover { background: var(--ucs-navy-deep); }
+
+.ucs-btn--secondary { background: transparent; color: var(--ucs-navy); border-color: var(--ucs-brass); }
+.ucs-btn--secondary:hover { background: var(--ucs-brass-pale); }
+
+.ucs-btn--ghost-light { background: transparent; color: var(--ucs-parchment);
+                        border: 1px solid rgba(246,241,228,.55); }
+.ucs-btn--ghost-light:hover { background: rgba(246,241,228,.10); border-color: var(--ucs-parchment); }
+
+.ucs-btn--brass { background: var(--ucs-brass); color: var(--ucs-navy); }
+.ucs-btn--brass:hover { background: #c1973f; }
+
+/* ---------- Header ---------- */
+.ucs-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ucs-parchment);
+  border-bottom: 1px solid transparent;
+  transition: background var(--ucs-dur-base) var(--ucs-ease),
+              border-color var(--ucs-dur-base) var(--ucs-ease),
+              backdrop-filter var(--ucs-dur-base) var(--ucs-ease);
+}
+.ucs-header.is-scrolled {
+  background: rgba(246, 241, 228, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--ucs-border);
+}
+.ucs-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  gap: var(--ucs-space-6);
+}
+.ucs-header__brand { display: flex; align-items: center; gap: 12px; color: var(--ucs-navy); }
+.ucs-header__brand img { width: 44px; height: 44px; }
+.ucs-header__wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+.ucs-header__wordmark .line1 {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: 13px;
+  letter-spacing: var(--ucs-tracking-mark); text-transform: uppercase; color: var(--ucs-navy);
+}
+.ucs-header__wordmark .line2 {
+  font-family: var(--ucs-font-sans); font-weight: 500; font-size: 11px;
+  letter-spacing: 0.06em; color: var(--ucs-stone); margin-top: 2px;
+}
+.ucs-header__nav { display: flex; gap: var(--ucs-space-6); }
+.ucs-nav-link {
+  font-family: var(--ucs-font-sans); font-weight: 500; font-size: var(--ucs-fs-14);
+  color: var(--ucs-graphite); letter-spacing: 0.01em; padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--ucs-dur-base) var(--ucs-ease),
+              border-color var(--ucs-dur-base) var(--ucs-ease);
+}
+.ucs-nav-link:hover { color: var(--ucs-navy); }
+.ucs-nav-link.is-current { color: var(--ucs-navy); border-bottom-color: var(--ucs-brass); }
+
+/* ---------- Hero ---------- */
+.ucs-hero {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--ucs-parchment);
+  overflow: hidden;
+}
+.ucs-hero__media { position: absolute; inset: 0; z-index: 0; }
+.ucs-hero__placeholder {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 30%, #2a4a7a, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, #1f3a7a, transparent 55%),
+    linear-gradient(180deg, #1a3066 0%, #001844 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.ucs-hero__placeholder .ucs-photo-stamp {
+  background: transparent; border-color: rgba(246,241,228,.18); color: rgba(246,241,228,.7);
+  max-width: 380px;
+}
+.ucs-hero__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,24,68,.15) 0%, rgba(0,24,68,.55) 60%, rgba(0,24,68,.85) 100%);
+}
+.ucs-hero__inner { position: relative; z-index: 1; padding: var(--ucs-space-9) var(--ucs-gutter); width: 100%; }
+.ucs-hero__text { max-width: 760px; }
+.ucs-hero__ctas { display: flex; gap: var(--ucs-space-3); margin-top: var(--ucs-space-7); flex-wrap: wrap; }
+
+/* ---------- Section frames ---------- */
+.ucs-section { padding: var(--ucs-space-9) 0; }
+.ucs-section--tight { padding: var(--ucs-space-7) 0; }
+.ucs-section--parchment { background: var(--ucs-parchment); }
+.ucs-section--cream     { background: var(--ucs-cream); }
+.ucs-section--linen     { background: var(--ucs-linen); }
+.ucs-section--vellum {
+  background: var(--ucs-vellum);
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(0, 32, 101, 0.08),
+              inset 0 -1px 0 rgba(0, 32, 101, 0.08);
+}
+.ucs-section--navy {
+  background: var(--ucs-navy);
+  color: var(--ucs-parchment);
+  box-shadow: inset 0 1px 0 var(--ucs-border-inverse), inset 0 -1px 0 var(--ucs-border-inverse);
+}
+
+.ucs-page-head {
+  position: relative;
+  padding: var(--ucs-space-9) 0 var(--ucs-space-8);
+  background: var(--ucs-vellum);
+  border-bottom: 1px solid rgba(0, 32, 101, 0.10);
+  overflow: hidden;
+}
+.ucs-page-head::before {
+  /* very faint inscribed rule along the top */
+  content: '';
+  position: absolute; left: 50%; top: var(--ucs-space-5);
+  transform: translateX(-50%);
+  width: 64px; height: 1px; background: var(--ucs-brass);
+}
+.ucs-page-head::after {
+  /* large watermark crest sitting off-canvas right */
+  content: '';
+  position: absolute; right: -120px; bottom: -180px;
+  width: 520px; height: 520px;
+  background: url('assets/logo-square-blue.png') center / contain no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.ucs-page-head > .ucs-container,
+.ucs-page-head > .ucs-container--sm { position: relative; z-index: 1; }
+
+/* ---------- Section header (eyebrow + h2 + rule) ---------- */
+.ucs-section-header {
+  display: flex; flex-direction: column; gap: var(--ucs-space-3);
+  margin-bottom: var(--ucs-space-7);
+  max-width: 720px;
+}
+.ucs-rule { display: flex; flex-direction: column; gap: 4px; width: 64px; margin-top: var(--ucs-space-3); }
+.ucs-rule i { display: block; height: 1px; background: var(--ucs-brass); }
+
+/* ---------- Pillars ---------- */
+.ucs-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ucs-space-4);
+}
+.ucs-pillar {
+  background: var(--ucs-parchment);
+  border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md);
+  padding: var(--ucs-space-5) var(--ucs-space-5) var(--ucs-space-6);
+  display: flex; flex-direction: column; gap: var(--ucs-space-3);
+  box-shadow: var(--ucs-shadow-1);
+  transition: box-shadow var(--ucs-dur-base) var(--ucs-ease);
+}
+.ucs-pillar:hover { box-shadow: var(--ucs-shadow-2); }
+.ucs-pillar__icon {
+  width: 56px; height: 56px; border-radius: 999px;
+  border: 1px solid var(--ucs-brass); color: var(--ucs-brass-deep);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ucs-brass-pale);
+}
+.ucs-pillar__icon svg { width: 26px; height: 26px; }
+.ucs-pillar__name {
+  font-family: var(--ucs-font-display); font-weight: 700;
+  font-size: var(--ucs-fs-16); letter-spacing: var(--ucs-tracking-mark);
+  text-transform: uppercase; color: var(--ucs-navy); margin: 0;
+}
+.ucs-pillar__body {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16);
+  line-height: var(--ucs-lh-relaxed); color: var(--ucs-graphite); margin: 0;
+}
+
+/* ---------- Scripture block ---------- */
+.ucs-scripture-block {
+  margin: 0; padding: 0;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.ucs-scripture-block__mark {
+  font-family: var(--ucs-font-serif); font-size: 84px; line-height: .5;
+  color: var(--ucs-brass); margin-bottom: 12px;
+}
+.ucs-scripture-block__text {
+  font-family: var(--ucs-font-serif);
+  font-style: italic; font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: var(--ucs-lh-snug);
+  color: var(--ucs-navy);
+  margin: 0;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+.ucs-scripture-block__rule { display: flex; flex-direction: column; gap: 4px; width: 64px; margin: var(--ucs-space-5) 0 var(--ucs-space-4); }
+.ucs-scripture-block__rule i { display: block; height: 1px; background: var(--ucs-brass); }
+.ucs-scripture-block__attr {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); text-transform: uppercase;
+  color: var(--ucs-brass-deep);
+}
+
+/* ---------- Distinctives ---------- */
+.ucs-distinctives { display: flex; flex-direction: column; gap: var(--ucs-space-8); }
+.ucs-distinctive {
+  display: grid; grid-template-columns: 1.05fr 1fr;
+  gap: var(--ucs-space-8); align-items: center;
+}
+.ucs-distinctive.is-reverse { grid-template-columns: 1fr 1.05fr; }
+.ucs-distinctive.is-reverse .ucs-distinctive__media { order: 2; }
+.ucs-distinctive__media { aspect-ratio: 4/3; }
+.ucs-distinctive__media .ucs-photo-stamp { height: 100%; }
+.ucs-distinctive__text { padding: var(--ucs-space-3) 0; }
+.ucs-distinctive__text .ucs-h3 { color: var(--ucs-navy); margin-bottom: var(--ucs-space-3); }
+
+/* ---------- Churches ---------- */
+.ucs-churches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ucs-space-4); }
+.ucs-church {
+  text-align: center; padding: var(--ucs-space-6) var(--ucs-space-3);
+  background: var(--ucs-parchment); border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md);
+  display: flex; flex-direction: column; align-items: center; gap: var(--ucs-space-2);
+}
+.ucs-church__crest {
+  width: 48px; height: 48px; border: 1px solid var(--ucs-brass);
+  border-radius: 999px; color: var(--ucs-brass-deep);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--ucs-space-2);
+}
+.ucs-church__name {
+  font-family: var(--ucs-font-serif); font-weight: 600;
+  font-size: var(--ucs-fs-20); color: var(--ucs-navy);
+}
+.ucs-church__town {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); text-transform: uppercase;
+  color: var(--ucs-stone);
+}
+
+/* ---------- Admissions CTA ---------- */
+.ucs-cta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--ucs-space-8);
+  align-items: start;
+}
+.ucs-cta__text .ucs-lede--reverse { max-width: none; }
+.ucs-cta__form {
+  background: var(--ucs-parchment);
+  color: var(--ucs-ink);
+  border-radius: var(--ucs-radius-md);
+  padding: var(--ucs-space-6);
+  border: 1px solid var(--ucs-border-inverse);
+  box-shadow: var(--ucs-shadow-3);
+  display: flex; flex-direction: column; gap: var(--ucs-space-4);
+}
+.ucs-cta__form .ucs-btn { align-self: flex-start; }
+.ucs-cta__thanks {
+  display: flex; gap: var(--ucs-space-3); align-items: center;
+  padding: var(--ucs-space-3) 0;
+}
+.ucs-cta__thanks svg, .ucs-cta__thanks i { color: var(--ucs-success); width: 28px; height: 28px; }
+.ucs-cta__thanks strong { font-family: var(--ucs-font-serif); font-weight: 600; font-size: var(--ucs-fs-20); color: var(--ucs-navy); }
+.ucs-cta__thanks p { margin: 4px 0 0; color: var(--ucs-graphite); }
+
+.ucs-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ucs-space-3); }
+.ucs-field { display: flex; flex-direction: column; gap: 6px; }
+.ucs-field label {
+  font-family: var(--ucs-font-sans); font-weight: 600; font-size: var(--ucs-fs-12);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ucs-graphite);
+}
+.ucs-field input, .ucs-field textarea, .ucs-field select {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16);
+  padding: 11px 12px; background: var(--ucs-cream); color: var(--ucs-ink);
+  border: 1px solid var(--ucs-border-strong); border-radius: var(--ucs-radius-sm); outline: none;
+  transition: border-color var(--ucs-dur-base) var(--ucs-ease), box-shadow var(--ucs-dur-base) var(--ucs-ease);
+}
+.ucs-field input:focus, .ucs-field textarea:focus, .ucs-field select:focus {
+  border-color: var(--ucs-navy);
+  box-shadow: 0 0 0 3px rgba(0, 32, 101, .15);
+}
+.ucs-field textarea { resize: vertical; min-height: 80px; }
+
+/* ---------- Steps (Admissions) ---------- */
+.ucs-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ucs-space-4); }
+.ucs-step {
+  background: var(--ucs-parchment); border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md); padding: var(--ucs-space-5);
+  display: flex; flex-direction: column; gap: var(--ucs-space-2);
+}
+.ucs-step__num {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); color: var(--ucs-brass-deep);
+}
+.ucs-step__title { font-family: var(--ucs-font-serif); font-weight: 600; font-size: var(--ucs-fs-24); color: var(--ucs-navy); margin: 0; }
+.ucs-step__body { font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-16); color: var(--ucs-graphite); margin: 0; line-height: var(--ucs-lh-relaxed); }
+
+/* ---------- Prose block ---------- */
+.ucs-prose-block { display: flex; flex-direction: column; gap: var(--ucs-space-4); }
+
+/* ---------- Photo stamp placeholder ---------- */
+.ucs-photo-stamp {
+  position: relative;
+  width: 100%; height: 100%;
+  min-height: 220px;
+  background: var(--ucs-linen);
+  border: 1px solid var(--ucs-border);
+  border-radius: var(--ucs-radius-md);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--ucs-space-3);
+  padding: var(--ucs-space-5);
+  text-align: center;
+  color: var(--ucs-navy);
+  overflow: hidden;
+}
+.ucs-photo-stamp::before {
+  content: '';
+  position: absolute; inset: 12px;
+  border: 1px solid rgba(0, 32, 101, 0.12);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.ucs-photo-stamp__seal { color: var(--ucs-navy); opacity: .35; }
+.ucs-photo-stamp__caption {
+  font-family: var(--ucs-font-serif); font-style: italic;
+  font-size: var(--ucs-fs-16); line-height: 1.4; max-width: 28ch;
+  color: var(--ucs-graphite);
+}
+.ucs-photo-stamp__hint {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: 10px;
+  letter-spacing: var(--ucs-tracking-eyebrow); text-transform: uppercase;
+  color: var(--ucs-stone);
+}
+
+/* ---------- Footer ---------- */
+.ucs-footer {
+  background: var(--ucs-navy);
+  color: var(--ucs-parchment);
+  padding: var(--ucs-space-9) 0 var(--ucs-space-5);
+}
+.ucs-footer__top {
+  display: grid; grid-template-columns: 1.2fr 2fr; gap: var(--ucs-space-8);
+  padding-bottom: var(--ucs-space-7);
+  border-bottom: 1px solid var(--ucs-border-inverse);
+}
+.ucs-footer__brand img { width: 64px; height: 64px; margin-bottom: var(--ucs-space-3); }
+.ucs-footer__motto { margin: 0; }
+.ucs-footer__motto .ucs-mark { font-size: var(--ucs-fs-14); }
+.ucs-footer__address {
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-14);
+  line-height: 1.7; color: rgba(246, 241, 228, .8);
+  margin: var(--ucs-space-3) 0 0;
+}
+.ucs-footer__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ucs-space-5); }
+.ucs-footer__col h4 {
+  font-family: var(--ucs-font-display); font-weight: 700; font-size: var(--ucs-fs-12);
+  letter-spacing: var(--ucs-tracking-eyebrow); text-transform: uppercase;
+  color: var(--ucs-brass); margin: 0 0 var(--ucs-space-3);
+}
+.ucs-footer__col a, .ucs-footer__col span {
+  display: block;
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-14);
+  color: rgba(246, 241, 228, .82);
+  text-decoration: none;
+  margin-bottom: var(--ucs-space-2);
+  transition: color var(--ucs-dur-base) var(--ucs-ease);
+}
+.ucs-footer__col a:hover { color: var(--ucs-parchment); }
+.ucs-footer__legal {
+  padding-top: var(--ucs-space-5);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--ucs-space-3);
+  font-family: var(--ucs-font-sans); font-size: var(--ucs-fs-12); color: rgba(246, 241, 228, .55);
+}
+.ucs-footer__verse {
+  font-family: var(--ucs-font-serif); font-style: italic; font-size: var(--ucs-fs-14);
+  color: rgba(246, 241, 228, .7);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .ucs-header__nav { display: none; }
+  .ucs-pillars,
+  .ucs-churches,
+  .ucs-steps,
+  .ucs-footer__cols { grid-template-columns: repeat(2, 1fr); }
+  .ucs-distinctive, .ucs-distinctive.is-reverse { grid-template-columns: 1fr; gap: var(--ucs-space-4); }
+  .ucs-distinctive.is-reverse .ucs-distinctive__media { order: 0; }
+  .ucs-cta { grid-template-columns: 1fr; }
+  .ucs-footer__top { grid-template-columns: 1fr; }
+  .ucs-hero { min-height: 520px; }
+}
